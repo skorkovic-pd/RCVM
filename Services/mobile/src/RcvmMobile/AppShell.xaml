@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="Rcvm.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:Rcvm.Controls"
+    xmlns:localization="clr-namespace:Rcvm.Resources.Translations"
+    xmlns:views="clr-namespace:Rcvm.Views"
+    Title="AppShell"
+    FlyoutBackgroundColor="{DynamicResource PrimaryColor}"
+    FlyoutBackgroundImage="bg_menu.jpg"
+    FlyoutBackgroundImageAspect="AspectFill"
+    FlyoutBehavior="Flyout"
+    FlyoutHeaderBehavior="Fixed"
+    FlyoutWidth="300">
+
+    <Shell.FlyoutHeader>
+        <controls:FlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutFooter>
+        <controls:FlyoutFooter />
+    </Shell.FlyoutFooter>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid
+                Padding="30,10"
+                ColumnDefinitions="Auto,*"
+                ColumnSpacing="20">
+                <Image
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    Source="{Binding FlyoutIcon}"
+                    VerticalOptions="Center" />
+                <Label
+                    Grid.Column="1"
+                    Style="{StaticResource Title2}"
+                    Text="{Binding Title}"
+                    TextColor="{StaticResource White}"
+                    VerticalTextAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid
+                Padding="30,10"
+                ColumnDefinitions="Auto,*"
+                ColumnSpacing="20">
+                <Image
+                    HeightRequest="25"
+                    HorizontalOptions="Start"
+                    Source="{Binding FlyoutIcon}"
+                    VerticalOptions="Center" />
+                <Label
+                    Grid.Column="1"
+                    Style="{StaticResource Title2}"
+                    Text="{Binding Title}"
+                    TextColor="{StaticResource White}"
+                    VerticalTextAlignment="Center" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <FlyoutItem Title="{localization:Translate MenuHome}" Icon="{FontImage FontFamily=MaterialDesign, Glyph={x:Static views:MaterialDesignIcons.Explore}, Size=50, Color={StaticResource White}}">
+        <ShellContent
+            Title="{localization:Translate MenuHome}"
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="{localization:Translate MenuControls}" Icon="{FontImage FontFamily=MaterialDesign, Glyph={x:Static views:MaterialDesignIcons.ViewCompact}, Size=50, Color={StaticResource White}}">
+        <ShellContent
+            Title="{localization:Translate MenuControls}"
+            ContentTemplate="{DataTemplate views:ControlsOverviewPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="{localization:Translate MenuIcon}" Icon="{FontImage FontFamily=MaterialDesign, Glyph={x:Static views:MaterialDesignIcons.InsertEmoticon}, Size=50, Color={StaticResource White}}">
+        <ShellContent
+            Title="{localization:Translate MenuIcon}"
+            ContentTemplate="{DataTemplate views:FontIconsPage}"
+            Route="MainPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="{localization:Translate MenuAbout}" Icon="{FontImage FontFamily=MaterialDesign, Glyph={x:Static views:MaterialDesignIcons.Business}, Size=50, Color={StaticResource White}}">
+        <ShellContent
+            Title=""
+            ContentTemplate="{DataTemplate views:AboutPage}"
+            Route="AboutPage" />
+    </FlyoutItem>
+
+    <ShellContent
+        Title="{localization:Translate MenuPrivacy}"
+        ContentTemplate="{DataTemplate views:PrivacyPolicyPage}"
+        Icon="{FontImage FontFamily=MaterialDesign,
+                         Glyph={x:Static views:MaterialDesignIcons.Security},
+                         Size=50,
+                         Color={StaticResource White}}"
+        Route="about" />
+</Shell>
